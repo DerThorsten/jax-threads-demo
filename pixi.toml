@@ -22,7 +22,7 @@ jupyter-monokai-theme = "*"
 jupyter-codemirror-extras = "*"
 
 [tasks]
-build = "jupyter lite build --contents content --output-dir dist && python isolate.py dist && python pool.py dist 16"
+build = "jupyter lite build --contents content --output-dir dist && python isolate.py dist"
 serve = "python serve.py"
 
 [feature.test.dependencies]
