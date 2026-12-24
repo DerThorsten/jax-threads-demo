@@ -1,0 +1,12 @@
+# The packages of the kernel (wasm), from the experimental emscripten-forge
+# channel built with emscripten 7.
+name: jax-threads
+channels:
+  - https://prefix.dev/emscripten-forge/7x-experimental
+  - https://prefix.dev/conda-forge
+dependencies:
+  - python=3.14
+  - xeus-python
+  - numpy
+  # the flavor with threads (the default flavor has none)
+  - emscripten-abi=*=pthreads_*
