@@ -6,10 +6,8 @@ A JupyterLite site whose Python kernel (xeus-python) is built with threads:
 Experimental. The packages come from the emscripten-forge channel
 `7x-experimental` (emscripten 7).
 
-**jax is not on the site yet.** The first threaded build of jaxlib on the
-channel (build 1) cannot run a compiled function; a fixed build is in the
-works. The jax notebook waits on the branch `jax`.
-
+- `content/jax_threads.ipynb`: a jitted function in four Python threads against
+  one after the other, and a large matrix product, timed.
 - `content/python_threads.ipynb`: four Python threads at the same time, and
   numpy in four threads against one after the other.
 - `environment.yml`: the packages of the kernel. Every package exists with and
@@ -19,7 +17,9 @@ works. The jax notebook waits on the branch `jax`.
   send the headers for that, so a service worker
   ([coi-serviceworker](https://github.com/gzuidhof/coi-serviceworker)) adds them.
   JupyterLite's own service worker is switched off in `jupyter-lite.json`.
-- `pool.py`: gives the kernel 16 thread workers instead of 4.
+- `pool.py`: gives the kernel 16 thread workers instead of 4. jax
+  needs at least build 2 of jaxlib and starts threads of its own (compute and
+  dispatch); they come out of the same 16.
 
 Build and look at it locally:
 

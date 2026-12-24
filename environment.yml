@@ -8,5 +8,6 @@ dependencies:
   - python=3.14
   - xeus-python
   - numpy
+  - jax
   # the flavor with threads (the default flavor has none)
   - emscripten-abi=*=pthreads_*
